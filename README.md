@@ -4,7 +4,7 @@ An ASP.NET Core 8 and Entity Framework Core API for SADC-focused customer and or
 
 ## Prerequisites
 
-- .NET 10 SDK to read and operate on the checked-in `.slnx` solution (projects target .NET 8).
+- .NET 8 SDK.
 - Docker Desktop with Docker Compose v2 for the local SQL Server and RabbitMQ services.
 - Git.
 
@@ -91,9 +91,9 @@ The current HTTP launch profile listens at `http://localhost:5145`. Swagger is e
 Run from the repository root:
 
 ```powershell
-dotnet restore .\OrderManagementApi\OrderManagementApi.slnx
-dotnet build .\OrderManagementApi\OrderManagementApi.slnx --configuration Release --no-restore
-dotnet test .\OrderManagementApi\OrderManagementApi.slnx --configuration Release --no-build --no-restore
+dotnet restore .\OrderManagementApi\OrderManagementApi.sln
+dotnet build .\OrderManagementApi\OrderManagementApi.sln --configuration Release --no-restore
+dotnet test .\OrderManagementApi\OrderManagementApi.sln --configuration Release --no-build --no-restore
 ```
 
 GitHub Actions runs these restore/build/test steps for pushes, pull requests, and manual dispatches. The test project includes API integration and request-validation tests.

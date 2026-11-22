@@ -85,7 +85,7 @@ export function OrdersPage() {
           <tbody>
             {query.data.items.map((order) => (
               <tr key={order.id}>
-                <td><Link to={`/orders/${order.id}`}>{order.id.slice(0, 8).toUpperCase()}</Link></td>
+                <td><Link to={`/orders/${order.id}`}>{order.id.toUpperCase()}</Link></td>
                 <td><span className={`${styles.status} ${styles[order.status]}`}>{order.status}</span></td>
                 <td>{new Date(order.createdAt).toLocaleString()}</td>
                 <td>{formatMoney(order.totalAmount, order.currencyCode)}</td>

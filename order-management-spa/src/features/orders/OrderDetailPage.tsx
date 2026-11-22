@@ -69,8 +69,8 @@ export function OrderDetailPage(props: { id?: string } = {}) {
     <section className={styles.pageSection} aria-labelledby="order-detail-heading">
       <div className={styles.detailHeader}>
         <div>
-          <p className={styles.breadcrumb}>Orders / {order.id.slice(0, 8).toUpperCase()}</p>
-          <h1 id="order-detail-heading">Order {order.id.slice(0, 8).toUpperCase()}</h1>
+          <p className={styles.breadcrumb}>Orders / {order.id.toUpperCase()}</p>
+          <h1 id="order-detail-heading">Order {order.id.toUpperCase()}</h1>
         </div>
         <div className={styles.detailActions}>
           {actions.map((status) => (

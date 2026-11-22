@@ -15,7 +15,7 @@ describe('OrdersPage', () => {
         code: 200,
         message: 'OK',
         results: {
-          items: [{ id: '1', customerId: '2', status: 'Paid', createdAt: '2026-01-01', currencyCode: 'ZAR', totalAmount: 125.5 }],
+          items: [{ id: '00000002-0000-0000-0000-000000000001', customerId: '2', status: 'Paid', createdAt: '2026-01-01', currencyCode: 'ZAR', totalAmount: 125.5 }],
           page: 1,
           pageSize: 20,
         },
@@ -25,6 +25,7 @@ describe('OrdersPage', () => {
     renderWithProviders(<OrdersPage />);
     await screen.findByRole('table');
     expect(screen.getByRole('columnheader', { name: 'Server total' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '00000002-0000-0000-0000-000000000001' })).toBeInTheDocument();
   });
 
   it('filters currencies by the selected customer country and supports line items', async () => {

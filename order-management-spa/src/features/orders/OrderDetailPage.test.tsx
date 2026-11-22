@@ -26,7 +26,7 @@ describe('OrderDetailPage', () => {
     );
     vi.spyOn(window, 'confirm').mockReturnValue(false);
     renderWithProviders(<OrderDetailPage id="00000000-0000-4000-8000-000000000010" />);
-    await screen.findByRole('heading', { name: /Order 00000000/ });
+    await screen.findByRole('heading', { name: 'Order 00000000-0000-4000-8000-000000000010' });
     expect(screen.getByRole('button', { name: 'Mark paid' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Mark fulfilled' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Cancel order' }));
